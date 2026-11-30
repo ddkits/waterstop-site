@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-store="all">
+  <head>
+<script>(function(){
+var p=(function resolveSitePlatform(search, userAgent = '', maxTouchPoints = 0) {
+  const query = new URLSearchParams(search).get('platform')?.trim().toLowerCase();
+  if (['ios', 'android', 'mac', 'web'].includes(query)) return query;
+  if (/Android/i.test(userAgent)) return 'android';
+  if (/iPhone|iPad|iPod/i.test(userAgent)) return 'ios';
+  if (/Macintosh|Mac OS X/i.test(userAgent)) return maxTouchPoints > 1 ? 'ios' : 'mac';
+  return 'all';
+})(location.search,navigator.userAgent,navigator.maxTouchPoints);
+document.documentElement.setAttribute('data-platform',p);
+document.documentElement.setAttribute('data-store',p==='mac'?'ios':p==='web'?'all':p);
+document.addEventListener('DOMContentLoaded',function(){(function scopeSiteLinks(document, location, platform) {
+  if (!['ios', 'android', 'mac', 'web'].includes(platform)) return;
+  for (const link of document.querySelectorAll('a[href]')) {
+    const raw = link.getAttribute('href');
+    if (!raw || raw.startsWith('#')) continue;
+    const url = new URL(raw, location.href);
+    if (url.origin !== location.origin || !['http:', 'https:'].includes(url.protocol)) continue;
+    if (url.searchParams.has('platform')) continue;
+    url.searchParams.set('platform', platform);
+    link.setAttribute('href', url.href);
+  }
+})(document,location,p);});
+// Screenshot/key-art thumbnails open full-size in a native <dialog> -- event delegation, so this
+// runs safely in <head> before the buttons and dialog even exist in the DOM yet. Escape-to-close
+// and focus trapping come free with showModal(); only the backdrop click and the close button need
+// wiring by hand.
+document.addEventListener('click',function(e){
+  var f=e.target.closest('[data-gallery-filter]');
+  if(f){var key=f.getAttribute('data-gallery-filter');document.querySelectorAll('[data-gallery-filter]').forEach(function(b){b.setAttribute('aria-pressed',String(b===f));});document.querySelectorAll('[data-gallery-category]').forEach(function(card){card.hidden=key!=='all'&&card.getAttribute('data-gallery-category')!==key;});return;}
+  var t=e.target.closest('.thumb');
+  if(t){var d=document.querySelector('.lightbox');if(!d)return;var img=d.querySelector('img');
+    img.src=t.getAttribute('data-full');img.alt=t.getAttribute('aria-label')||'';d.showModal();return;}
+  if(e.target.closest('.lightbox-close')){var d2=e.target.closest('.lightbox');if(d2)d2.close();return;}
+  if(e.target.classList&&e.target.classList.contains('lightbox'))e.target.close();
+});})();</script>
+    <meta charset="UTF-8" />
+    <!-- Zoom stays enabled: pinch-to-zoom is an accessibility feature (Larger
+         Text). Never add the attributes that disable or cap it; check-a11y fails them. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="The water is rising and the town is downstream. Build a barrier from sandbags, timber, steel and concrete — then hold it while the river does its worst. 100 fre" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0e4368" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml" />
+    <title>WaterStop</title>
+    <script>
+      // Apply the saved accessibility settings before first paint (no flash of
+      // wrong theme/size). The full engine (src/a11y/a11y.js) takes over on load.
+      try {
+        var raw = null, k;
+        for (var i = 0; i < localStorage.length; i++) {
+          k = localStorage.key(i);
+          if (k && k.slice(-5) === ':a11y') { raw = localStorage.getItem(k); break; }
+        }
+        var s = raw ? JSON.parse(raw) : {};
+        var el = document.documentElement;
+        var light = matchMedia('(prefers-color-scheme: light)').matches;
+        el.dataset.theme = s.theme && s.theme !== 'system' ? s.theme : (light ? 'light' : 'dark');
+        if (s.contrast === 'high') el.dataset.contrast = 'high';
+        if (s.textScale) el.style.fontSize = (16 * s.textScale) + 'px';
+      } catch (e) { /* first run / private mode: dark defaults below */ }
+    </script>
+    <style>
+      html, body, #root { margin: 0; height: 100%; overflow: hidden; background: #0b0f14; color: #edf1f7; font-family: system-ui, sans-serif; }
+      html[data-theme='light'], html[data-theme='light'] body { background: #f5f7fa; color: #16202c; }
+      #root { position: fixed; inset: 0; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-sknQPgab.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rapier-CkPTBbS6.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bl1hdN79.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

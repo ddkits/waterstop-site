@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "tracks": {
+    "theme-main": {
+      "category": "music",
+      "source": "comfy",
+      "seconds": 64,
+      "channels": 2,
+      "rms": 0.1155,
+      "peak": 0.879,
+      "seamStep": 0.253,
+      "seamRms": 0.119,
+      "lufs": -16.4,
+      "truePeak": -1.0,
+      "beatiness": 0.238,
+      "flatness": 0.0126,
+      "crest": 7.61,
+      "workflow": "ace_step_music",
+      "seed": 41001,
+      "prompt": "playful children's adventure game theme, bouncy ukulele strums, cheerful marimba melody, light glockenspiel sparkles, warm accordion, gentle hand percussion, upbeat 104 bpm, major key, sunny riverside village feeling, cartoon energy, light and funny, toy orchestra, instrumental, loopable video game background music",
+      "negative": "vocals, singing, singer, lead vocal, backing vocals, choir, chorus, choral, humming, vocalise, vocal pad, vocal chops, ad libs, ooh aah, lyrics, words, spoken word, narration, rap, acapella, whispering, shouting, human voice",
+      "vocality": 0.2464,
+      "vocalDb": -53.5,
+      "stemLra": 0.0,
+      "generatedAt": "2026-09-01T03:12:52+00:00",
+      "files": {
+        "ogg": {
+          "path": "/audio/theme-main.ogg",
+          "bytes": 510847
+        },
+        "m4a": {
+          "path": "/audio/theme-main.m4a",
+          "bytes": 527917
+        }
+      }
+    },
+    "ambience-river": {
+      "category": "ambience",
+      "source": "comfy",
+      "seconds": 30,
+      "channels": 1,
+      "rms": 0.1074,
+      "peak": 0.5313,
+      "seamStep": 0.178,
+      "seamRms": 0.042,
+      "lufs": -20.0,
+      "truePeak": -5.2,
+      "beatiness": 0.063,
+      "flatness": 0.078,
+      "crest": 4.95,
+      "workflow": "ace_step_ambience",
+      "seed": 43001,
+      "prompt": "gentle river flowing over stones, soft continuous water babble, faint distant songbirds far back in the mix, light breeze in reeds, even unchanging level throughout, peaceful morning beside a river, field recording, no music, no melody, no drums, no rhythm",
+      "negative": "vocals, singing, singer, lead vocal, backing vocals, choir, chorus, choral, humming, vocalise, vocal pad, vocal chops, ad libs, ooh aah, lyrics, words, spoken word, narration, rap, acapella, whispering, shouting, human voice",
+      "vocality": 0.1322,
+      "vocalDb": null,
+      "stemLra": null,
+      "generatedAt": "2026-09-01T03:13:02+00:00",
+      "files": {
+        "ogg": {
+          "path": "/audio/ambience-river.ogg",
+          "bytes": 182098
+        },
+        "m4a": {
+          "path": "/audio/ambience-river.m4a",
+          "bytes": 187167
+        }
+      }
+    },
+    "theme-danger": {
+      "category": "music",
+      "source": "comfy",
+      "seconds": 48,
+      "channels": 2,
+      "rms": 0.1241,
+      "peak": 0.6855,
+      "seamStep": 0.596,
+      "seamRms": 0.171,
+      "lufs": -16.0,
+      "truePeak": -3.3,
+      "beatiness": 0.159,
+      "flatness": 0.0357,
+      "crest": 5.52,
+      "workflow": "ace_step_music",
+      "seed": 42011,
+      "prompt": "urgent playful chase music for a children's game, fast marimba and pizzicato string ostinato, rolling low tom drums, driving 132 bpm, minor key but fun not scary, rising cartoon danger, storm at sea energy, tuba accents, instrumental, loopable video game action music",
+      "negative": "vocals, singing, singer, lead vocal, backing vocals, choir, chorus, choral, humming, vocalise, vocal pad, vocal chops, ad libs, ooh aah, lyrics, words, spoken word, narration, rap, acapella, whispering, shouting, human voice",
+      "vocality": 0.166,
+      "vocalDb": -53.8,
+      "stemLra": 0.0,
+      "generatedAt": "2026-09-01T13:09:16+00:00",
+      "files": {
+        "ogg": {
+          "path": "/audio/theme-danger.ogg",
+          "bytes": 355764
+        },
+        "m4a": {
+          "path": "/audio/theme-danger.m4a",
+          "bytes": 394788
+        }
+      }
+    }
+  },
+  "generator": "scripts/comfy_audio.py",
+  "generatedAt": "2026-09-01",
+  "sampleRate": 44100,
+  "formats": [
+    "ogg",
+    "m4a"
+  ],
+  "budgetBytes": 12582912,
+  "totalBytes": 2158581
+}
