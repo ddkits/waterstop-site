@@ -1,0 +1,1 @@
+import{t as e}from"./client-BovZgYyq.js";e();

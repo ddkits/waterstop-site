@@ -1,18 +1,12 @@
 {
-  "name": "WaterStop",
-  "short_name": "WaterStop",
-  "description": "The water is rising and the town is downstream. Build a barrier from sandbags, timber, steel and concrete — then hold it while the river does its worst. 100 free levels, and the clock never stops.",
+  "id": "/waterstop-site/play/",
+  "name": "WaterStopper",
+  "short_name": "WaterStopper",
+  "description": "The water is rising and the town is downstream. Build a barrier from sandbags, timber, steel and concrete — then hold it while the river does its worst. Thirty free missions, an endless ladder, and the clock never stops.",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
-  "orientation": "landscape",
-  "background_color": "#0e4368",
-  "theme_color": "#0e4368",
-  "categories": [
-    "games",
-    "puzzle",
-    "education"
-  ],
+  "background_color": "#2c3e50",
+  "theme_color": "#2c3e50",
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -30,5 +24,7 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "scope": "./",
+  "orientation": "landscape"
 }
